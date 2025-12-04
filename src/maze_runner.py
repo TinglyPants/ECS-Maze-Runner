@@ -3,6 +3,7 @@
 
 """Module defining behaviour related to both the maze and the runner combined."""
 
+import argparse, re
 from runner import *
 from maze import *
 
@@ -376,3 +377,38 @@ def maze_reader(maze_file: str) -> list[list[list[bool]]]:
         raise
     except:
         raise IOError("there was an issue reading from the maze file.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="ECS Maze Runner")
+
+    parser.add_argument("maze", help="The name of the maze file, e.g., maze1.mz")
+    parser.add_argument("--starting", help="The starting position, e.g., \"2, 1\"")
+    parser.add_argument("--goal", help="The goal position, e.g., \"4, 5\"")
+
+    args = parser.parse_args()
+    maze = None
+    try:
+        maze = maze_reader(args.maze)
+    except ValueError as err:
+        print(err)
+        return
+    except IOError:
+        print(f"there was an error opening maze file: {args.maze}")
+        return
+    
+    # validate --starting format
+    position_regex = r'^\d+\,\d+$'
+    print(re.fullmatch(position_regex, "1,2"))
+
+
+    # validate --starting position
+
+    # validate --goal format
+
+    # validate --goal position
+
+        
+
+if __name__ == "__main__":
+    main()
